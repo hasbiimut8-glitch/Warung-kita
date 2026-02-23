@@ -1,0 +1,86 @@
+<DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warung Kita — Toko Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🛍</span>
+        <span class="logo-text">Warung<strong>Kita</strong></span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="themeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="btn-icon cart-btn" id="cartToggle" title="Keranjang" aria-label="Buka Keranjang">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">✨ Produk Pilihan Terbaik</p>
+      <h1 class="hero-title">Belanja Mudah,<br/>Harga Bersahabat</h1>
+      <p class="hero-sub">Temukan produk UMKM lokal berkualitas tinggi langsung dari tangan para pengrajin.</p>
+      <a href="#katalog" class="btn-primary">Lihat Katalog →</a>
+    </div>
+    <div class="hero-decoration">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+    </div>
+  </section>
+
+  <!-- KATALOG -->
+  <section class="katalog" id="katalog">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Katalog Produk</h2>
+        <p class="section-sub">Semua produk segar & berkualitas</p>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <!-- Dirender oleh JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Keranjang Belanja 🛒</h2>
+      <button class="btn-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Dirender oleh JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter">
+      <!-- Dirender oleh JS -->
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 <strong>WarungKita</strong> · Dibuat dengan ❤️ untuk UMKM Indonesia</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
