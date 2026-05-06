@@ -1,4 +1,4 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,510 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    
+    /* =========================================
+   WARUNG KITA — style.css
+   ========================================= */
+
+/* --- CSS VARIABLES (LIGHT MODE) --- */
+:root {
+  --bg:         #FAF8F5;
+  --bg-card:    #FFFFFF;
+  --bg-header:  rgba(250, 248, 245, 0.85);
+  --text:       #1A1A18;
+  --text-muted: #6B6B63;
+  --accent:     #C17B3A;
+  --accent-2:   #E8A85A;
+  --border:     #E8E4DC;
+  --shadow:     rgba(0,0,0,0.08);
+  --shadow-md:  rgba(0,0,0,0.14);
+  --hero-bg:    linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 50%, #FDE68A 100%);
+  --badge-bg:   #C17B3A;
+  --badge-text: #fff;
+  --cart-bg:    #FFFFFF;
+  --overlay:    rgba(0,0,0,0.45);
+  --toast-bg:   #1A1A18;
+  --toast-text: #FAF8F5;
+  --btn-text:   #FFFFFF;
+}
+
+/* --- DARK MODE --- */
+body.dark {
+  --bg:         #141412;
+  --bg-card:    #1E1E1B;
+  --bg-header:  rgba(20, 20, 18, 0.9);
+  --text:       #F0EDE6;
+  --text-muted: #9A9880;
+  --accent:     #E8A85A;
+  --accent-2:   #F5C785;
+  --border:     #2A2A26;
+  --shadow:     rgba(0,0,0,0.35);
+  --shadow-md:  rgba(0,0,0,0.55);
+  --hero-bg:    linear-gradient(135deg, #1A1500 0%, #221B00 50%, #2C2200 100%);
+  --badge-bg:   #E8A85A;
+  --badge-text: #141412;
+  --cart-bg:    #1E1E1B;
+  --overlay:    rgba(0,0,0,0.7);
+  --toast-bg:   #F0EDE6;
+  --toast-text: #141412;
+  --btn-text:   #141412;
+}
+
+/* --- RESET & BASE --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.35s ease, color 0.35s ease;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- HEADER --- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.logo-icon { font-size: 1.5rem; }
+.logo strong { color: var(--accent); }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+
+.btn-icon {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  color: var(--text);
+}
+.btn-icon:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.07); }
+
+.cart-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 50%;
+  width: 18px; height: 18px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+.cart-badge.pop { animation: pop 0.3s ease; }
+@keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+/* --- HERO --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+  padding: 70px 24px 80px;
+  text-align: center;
+  transition: background 0.35s ease;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto 28px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(193,123,58,0.35);
+}
+.btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(193,123,58,0.45); }
+
+/* Hero decorative circles */
+.hero-decoration { position: absolute; inset: 0; pointer-events: none; }
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.18;
+}
+.c1 { width: 300px; height: 300px; background: var(--accent); top: -80px; right: -80px; }
+.c2 { width: 180px; height: 180px; background: var(--accent-2); bottom: -50px; left: -50px; }
+.c3 { width: 90px; height: 90px; background: var(--accent); bottom: 30px; right: 15%; }
+
+/* --- KATALOG SECTION --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+.katalog { padding: 60px 0; }
+
+.section-header { text-align: center; margin-bottom: 40px; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.section-sub { color: var(--text-muted); font-size: 0.95rem; }
+
+/* --- PRODUCT GRID --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+@media (min-width: 480px) {
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+/* --- PRODUCT CARD --- */
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px var(--shadow-md); }
+
+.product-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 75%;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.product-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+.product-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.product-info { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+.product-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.product-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.btn-add {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: auto;
+  transition: background 0.2s, transform 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-add:hover { background: var(--accent-2); transform: scale(1.02); }
+.btn-add:active { transform: scale(0.97); }
+
+/* --- CART SIDEBAR --- */
+.cart-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 200;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(3px);
+}
+.cart-overlay.open { display: block; animation: fadeIn 0.25s ease; }
+
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: -100%;
+  width: min(380px, 100vw);
+  height: 100dvh;
+  background: var(--cart-bg);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 40px var(--shadow-md);
+  transition: right 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-header h2 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text); }
+
+.btn-close {
+  background: var(--border);
+  border: none;
+  border-radius: 50%;
+  width: 34px; height: 34px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.btn-close:hover { background: var(--accent); color: #fff; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.cart-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 60px 20px;
+  font-size: 0.95rem;
+}
+.cart-empty .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn { from { opacity:0; transform: translateX(20px); } to { opacity:1; transform: translateX(0); } }
+
+.cart-item-img {
+  width: 56px; height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-size: 0.85rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cart-item-price { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+
+.cart-qty {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 6px;
+}
+.qty-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 26px; height: 26px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.qty-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.qty-num { font-size: 0.85rem; font-weight: 700; color: var(--text); min-width: 18px; text-align: center; }
+
+.btn-remove {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.5;
+  padding: 4px;
+  border-radius: 6px;
+  transition: opacity 0.2s, color 0.2s;
+  color: var(--text);
+}
+.btn-remove:hover { opacity: 1; color: #e53e3e; }
+
+.cart-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.total-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+.total-value { font-size: 1.2rem; font-weight: 700; color: var(--text); font-family: 'Playfair Display', serif; }
+
+.btn-checkout {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+}
+.btn-checkout:hover { background: #20bc5a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.45); }
+
+.btn-clear {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-clear:hover { border-color: #e53e3e; color: #e53e3e; }
+
+/* --- TOAST --- */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- FOOTER --- */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- SCROLLBAR --- */
+.cart-items::-webkit-scrollbar { width: 5px; }
+.cart-items::-webkit-scrollbar-track { background: transparent; }
+.cart-items::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    
+  </style>
 </head>
 <body>
 
@@ -81,6 +584,351 @@
     <p>© 2025 <strong>WarungKita</strong> · Dibuat dengan ❤️ untuk UMKM Indonesia</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    
+    /* =========================================
+   WARUNG KITA — script.js
+   ========================================= */
+
+// ===========================================
+// 1. DATA PRODUK (Array of Objects)
+// ===========================================
+const products = [
+  {
+    id: 1,
+    name: "Keripik Pisang Coklat",
+    category: "Camilan",
+    price: 18000,
+    badge: "Terlaris",
+    img: "https://share.google/EeUC5LBJJGL8LamN0,
+  },
+  {
+    id: 2,
+    name: "Kopi Arabika Gayo",
+    category: "Minuman",
+    price: 55000,
+    badge: "Pilihan",
+    img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80",
+  },
+  {
+    id: 3,
+    name: "Batik Tulis Motif Parang",
+    category: "Fashion",
+    price: 250000,
+    badge: "Premium",
+    img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&q=80",
+  },
+  {
+    id: 4,
+    name: "Sambal Bajak Homemade",
+    category: "Bumbu",
+    price: 25000,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=400&q=80",
+  },
+  {
+    id: 5,
+    name: "Madu Hutan Asli",
+    category: "Kesehatan",
+    price: 85000,
+    badge: "Organik",
+    img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=80",
+  },
+  {
+    id: 6,
+    name: "Tempeh Murni 500gr",
+    category: "Makanan",
+    price: 12000,
+    badge: null,
+    img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80",
+  },
+  {
+    id: 7,
+    name: "Teh Rosella Kering",
+    category: "Minuman",
+    price: 32000,
+    badge: "Baru",
+    img: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&q=80",
+  },
+  {
+    id: 8,
+    name: "Anyaman Tas Rotan",
+    category: "Kerajinan",
+    price: 135000,
+    badge: "Handmade",
+    img: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=400&q=80",
+  },
+];
+
+// ===========================================
+// 2. NOMOR WA TOKO (ganti dengan nomor kamu)
+//    Format: kode negara + nomor tanpa 0 awal
+// ===========================================
+const WA_NUMBER = "+62 852-5701-7300"; // Ganti ini!
+
+// ===========================================
+// 3. STATE & LOCALSTORAGE
+// ===========================================
+let cart = JSON.parse(localStorage.getItem("wk_cart")) || [];
+
+function saveCart() {
+  localStorage.setItem("wk_cart", JSON.stringify(cart));
+}
+
+// ===========================================
+// 4. FORMAT HARGA
+// ===========================================
+function formatRupiah(amount) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(amount);
+}
+
+// ===========================================
+// 5. RENDER PRODUK
+// ===========================================
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  products.forEach((p) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML = `
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+      </div>
+      <div class="product-info">
+        <span class="product-category">${p.category}</span>
+        <p class="product-name">${p.name}</p>
+        <p class="product-price">${formatRupiah(p.price)}</p>
+        <button class="btn-add" onclick="addToCart(${p.id})">
+          🛒 Tambah
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ===========================================
+// 6. CART LOGIC
+// ===========================================
+function addToCart(productId) {
+  const product = products.find((p) => p.id === productId);
+  if (!product) return;
+
+  const existing = cart.find((item) => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+
+  saveCart();
+  updateBadge();
+  renderCartItems();
+  showToast(`✅ ${product.name} ditambahkan!`);
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter((item) => item.id !== productId);
+  saveCart();
+  updateBadge();
+  renderCartItems();
+}
+
+function changeQty(productId, delta) {
+  const item = cart.find((i) => i.id === productId);
+  if (!item) return;
+
+  item.qty += delta;
+  if (item.qty <= 0) {
+    removeFromCart(productId);
+    return;
+  }
+
+  saveCart();
+  renderCartItems();
+}
+
+function clearCart() {
+  if (!confirm("Kosongkan semua keranjang?")) return;
+  cart = [];
+  saveCart();
+  updateBadge();
+  renderCartItems();
+}
+
+function getTotalItems() {
+  return cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+function getTotalPrice() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+// ===========================================
+// 7. RENDER CART SIDEBAR
+// ===========================================
+function renderCartItems() {
+  const container = document.getElementById("cartItems");
+  const footer = document.getElementById("cartFooter");
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Keranjang masih kosong</p>
+        <p style="font-size:0.8rem;margin-top:6px;opacity:0.7">Yuk pilih produk di katalog!</p>
+      </div>`;
+    footer.innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = "";
+  cart.forEach((item) => {
+    const el = document.createElement("div");
+    el.className = "cart-item";
+    el.innerHTML = `
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}" />
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-price">${formatRupiah(item.price)}</p>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="btn-remove" onclick="removeFromCart(${item.id})" title="Hapus">🗑</button>
+    `;
+    container.appendChild(el);
+  });
+
+  footer.innerHTML = `
+    <div class="cart-total">
+      <span class="total-label">Total (${getTotalItems()} item)</span>
+      <span class="total-value">${formatRupiah(getTotalPrice())}</span>
+    </div>
+    <button class="btn-checkout" onclick="checkoutWA()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Checkout via WhatsApp
+    </button>
+    <button class="btn-clear" onclick="clearCart()">🗑 Kosongkan Keranjang</button>
+  `;
+}
+
+// ===========================================
+// 8. UPDATE BADGE
+// ===========================================
+function updateBadge() {
+  const badge = document.getElementById("cartBadge");
+  const total = getTotalItems();
+  badge.textContent = total;
+  badge.classList.remove("pop");
+  void badge.offsetWidth; // reflow trick
+  badge.classList.add("pop");
+}
+
+// ===========================================
+// 9. CHECKOUT VIA WHATSAPP
+// ===========================================
+function checkoutWA() {
+  if (cart.length === 0) {
+    showToast("❌ Keranjang masih kosong!");
+    return;
+  }
+
+  let pesan = "Halo, saya ingin memesan:\n\n";
+  cart.forEach((item, i) => {
+    pesan += `${i + 1}. ${item.name}\n`;
+    pesan += `   ${item.qty} x ${formatRupiah(item.price)} = ${formatRupiah(item.qty * item.price)}\n`;
+  });
+  pesan += `\n*Total: ${formatRupiah(getTotalPrice())}*`;
+  pesan += "\n\nMohon konfirmasi ketersediaan dan info pengiriman. Terima kasih! 🙏";
+
+  const encoded = encodeURIComponent(pesan);
+  const url = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+  window.open(url, "_blank");
+}
+
+// ===========================================
+// 10. DARK MODE TOGGLE
+// ===========================================
+function initTheme() {
+  const saved = localStorage.getItem("wk_theme");
+  if (saved === "dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeIcon").textContent = "☀️";
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  const icon = document.getElementById("themeIcon");
+  if (isDark) {
+    icon.textContent = "☀️";
+    localStorage.setItem("wk_theme", "dark");
+  } else {
+    icon.textContent = "🌙";
+    localStorage.setItem("wk_theme", "light");
+  }
+}
+
+// ===========================================
+// 11. CART SIDEBAR TOGGLE
+// ===========================================
+function openCart() {
+  document.getElementById("cartSidebar").classList.add("open");
+  document.getElementById("cartOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeCart() {
+  document.getElementById("cartSidebar").classList.remove("open");
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// ===========================================
+// 12. TOAST NOTIFICATION
+// ===========================================
+let toastTimeout;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+// ===========================================
+// 13. EVENT LISTENERS
+// ===========================================
+document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+document.getElementById("cartToggle").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+// Close cart with ESC key
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeCart();
+});
+
+// ===========================================
+// 14. INIT APP
+// ===========================================
+initTheme();
+renderProducts();
+renderCartItems();
+updateBadge();
+    
+  </script>
 </body>
 </html>
