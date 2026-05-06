@@ -266,7 +266,7 @@ function checkoutWA() {
   pesan += "\n\nMohon konfirmasi ketersediaan dan info pengiriman. Terima kasih! 🙏";
 
   const encoded = encodeURIComponent(pesan);
-  const url = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+  const url = `https://wa.me/${+62 852-5701-7300}?text=${encoded}`;
   window.open(url, "_blank");
 }
 
